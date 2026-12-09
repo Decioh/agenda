@@ -1,0 +1,13 @@
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/node_modules
+npm-debug.log
+yarn-error.log
+/.angular/cache
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+.env
+.env.*
