@@ -1,0 +1,22 @@
+# Dependências e builds
+node_modules/
+dist/
+.angular/
+
+# Ambiente e pacotes
+.env
+.env.*
+!.env.example
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

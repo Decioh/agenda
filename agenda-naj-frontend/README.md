@@ -1,25 +1,24 @@
 # Agenda NAJ — Frontend Angular
 
-Frontend Angular 18 (standalone) alinhado ao overlay REST do Laravel (`agenda-naj-laravel-api.zip`).
+Frontend Angular 18 (standalone) integrado à API em `../agenda-naj-backend-ts/`.
 
 ## Comandos locais
 
 ```bash
-# 1. Backend Laravel (na pasta Agenda_NAJ-main com o overlay aplicado)
-php artisan migrate
-php artisan serve --host=127.0.0.1 --port=8000
-
-# 2. Frontend Angular (nesta pasta)
 npm install
 npm run typecheck
 npm start
 ```
 
-Abra `http://localhost:4200`. Em desenvolvimento, `environment.development.ts` aponta para `http://localhost:8000/api` com `authMode: 'bearer'`.
+Abra `http://localhost:4200`. Em desenvolvimento, `src/environments/environment.development.ts` aponta para `http://localhost:8000/api` com `authMode: 'bearer'`. Em produção, ajuste `src/environments/environment.ts` se a API estiver em outra origem.
 
-## O que está alinhado com os FormRequests do Laravel
+## Contratos alinhados com a API
 
 - Tratamento centralizado de `401` (limpa sessão e redireciona para `/login?reason=expired`) e `422` (`parseApiError` exibe mensagem geral e erros por campo).
-- Validações locais espelhando `RegisterRequest`, `StoreAssistidoRequest`, `StoreAgendaLoteRequest` e `CalendarActionRequest`.
+- Validações locais alinhadas aos esquemas Zod do backend (cadastro, assistidos, criação de agendas em lote e ações do calendário).
 - Calendário com filtro (`start`/`end`), criação (`add`), reagendamento (`update`) e exclusão (`delete`).
-- Lacuna mantida explícita: `app/Http/Controllers/AssistidoController.php` original não pôde ser lido no Drive (`Entity not found`).
+
+## Cuidados ao migrar do legado
+
+- **Não porte exclusão implícita de agendas passadas**: telas de listagem e calendário assumem que o histórico não desaparece silenciosamente.
+- **Trate `nome_assistido`, desvinculação e exclusão em transação**: antes de usar exclusão de assistidos em dados reais, garanta no backend a atualização transacional de `assistido_agendas.nome_assistido` e o desvínculo de agendas associadas.

@@ -11,10 +11,6 @@ import {
 import { requireAuth } from '../middleware/auth.js';
 import { assistidoSchema } from '../schemas/validation.js';
 
-/**
- * Lacuna explícita: app/Http/Controllers/AssistidoController.php original
- * não pôde ser lido no Drive (Entity not found); regras extras não foram inventadas.
- */
 export const assistidosRouter = Router();
 
 assistidosRouter.use(requireAuth);
