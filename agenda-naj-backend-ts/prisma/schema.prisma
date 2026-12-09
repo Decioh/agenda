@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 Int       @id @default(autoincrement())
+  name               String
+  email              String    @unique
+  email_verified_at  DateTime?
+  password           String
+  telefone           String
+  cpf                String    @db.Char(11)
+  status             String    @default("1")
+  user_type          String    @default("2") @db.Char(1)
+  remember_token     String?
+  current_team_id    Int?
+  profile_photo_path String?   @db.VarChar(2048)
+  created_at         DateTime? @default(now())
+  updated_at         DateTime? @updatedAt
+
+  agendas Agenda[]
+
+  @@map("users")
+}
+
+model Assistido {
+  id         Int       @id @default(autoincrement())
+  nome       String
+  nasc       DateTime? @db.Date
+  cpf        String    @db.Char(11)
+  email      String    @db.Char(45)
+  telefone   String    @db.Char(11)
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  agendas          Agenda[]
+  assistidoAgendas AssistidoAgenda[]
+
+  @@map("assistidos")
+}
+
+model Agenda {
+  id           Int       @id @default(autoincrement())
+  start        DateTime
+  end          DateTime
+  dia          String
+  dur          Int?
+  vag_h        Int
+  info         String?   @db.Text
+  Status       Int       @default(0) @db.UnsignedTinyInt
+  user_id      Int
+  assistido_id Int?
+  created_at   DateTime? @default(now())
+  updated_at   DateTime? @updatedAt
+
+  user            User              @relation(fields: [user_id], references: [id])
+  assistido       Assistido?        @relation(fields: [assistido_id], references: [id])
+  assistidoAgenda AssistidoAgenda[]
+
+  @@index([user_id])
+  @@index([assistido_id])
+  @@map("agendas")
+}
+
+model AssistidoAgenda {
+  id             Int       @id @default(autoincrement())
+  agenda_id      Int?
+  assistido_id   Int?
+  nome_assistido String?
+  created_at     DateTime? @default(now())
+  updated_at     DateTime? @updatedAt
+
+  agenda    Agenda?    @relation(fields: [agenda_id], references: [id])
+  assistido Assistido? @relation(fields: [assistido_id], references: [id])
+
+  @@index([agenda_id])
+  @@index([assistido_id])
+  @@map("assistido_agendas")
+}
